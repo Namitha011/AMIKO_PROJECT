@@ -34,10 +34,12 @@ export class RegisterPage {
     this.registerBtn = page.locator('#at-btn');
 
     // --- Error / feedback ---
-    this.errorMessage = page.locator('#login-error-message');
+    // Server errors go to #login-error-message; field-level errors go to .at-error
+    this.errorMessage = page.locator('#login-error-message, .at-error');
 
     // --- Navigation links ---
-    this.signInLink = page.locator('.at-signin-link');
+    // "Sign In" link on the register page
+    this.signInLink = page.locator('a.at-link.at-signin, .at-signin-link, a[href*="sign-in"]').first();
   }
 
   // ---------------------------------------------------------------------------
