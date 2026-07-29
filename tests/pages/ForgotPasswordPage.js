@@ -20,17 +20,19 @@ export class ForgotPasswordPage {
     this.authDialog = page.locator('section.auth-dialog');
 
     // --- Form fields ---
+    // On /forgot-password, Wekan renders an email field
     this.emailInput = page.locator('#at-field-email');
 
     // --- Submit ---
+    // #at-btn is the standard useraccounts submit button
     this.submitBtn = page.locator('#at-btn');
 
     // --- Confirmation / error feedback ---
-    // Wekan uses #login-error-message for all auth feedback (aria-live)
-    this.feedbackMessage = page.locator('#login-error-message');
+    // Server feedback goes to #login-error-message; success message appears in .at-form-messages or .at-pwd-form
+    this.feedbackMessage = page.locator('#login-error-message, .at-form-messages, .at-info, .at-error');
 
     // --- Back to sign-in ---
-    this.signInLink = page.locator('.at-signin-link');
+    this.signInLink = page.locator('a.at-link.at-signin, .at-signin-link, a[href*="sign-in"]').first();
   }
 
   // ---------------------------------------------------------------------------
